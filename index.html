@@ -90,7 +90,7 @@ nav.topbar{
   backdrop-filter:blur(22px) saturate(170%);-webkit-backdrop-filter:blur(22px) saturate(170%);
   box-shadow:0 12px 32px rgba(8,38,78,.13);
   color:#fff;
-  transition:background .3s ease,border-color .3s ease,color .3s ease,box-shadow .3s ease;
+  transition:background .35s cubic-bezier(.16,1,.3,1),border-color .35s cubic-bezier(.16,1,.3,1),color .35s cubic-bezier(.16,1,.3,1),box-shadow .35s cubic-bezier(.16,1,.3,1);
 }
 nav.topbar::before{
   content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:0;
@@ -112,13 +112,16 @@ nav.topbar.solid{
 nav.topbar.solid::before{
   opacity:.11;mix-blend-mode:multiply;
 }
-.brand{display:flex;align-items:center;gap:10px;font-family:var(--hf);font-weight:700;font-size:1.02rem;letter-spacing:-.02em;white-space:nowrap}
-.bmark-logo{
-  width:32px;height:32px;border-radius:10px;background:var(--dark);
-  display:grid;place-items:center;flex:none;
-  box-shadow:0 4px 12px rgba(0,0,0,.18);
+.brand{
+  display:inline-flex;align-items:center;padding:2px 4px 1px 2px;
+  color:currentColor;flex:none;
+  transition:opacity .2s ease;
 }
-.bmark-logo svg{width:18px;height:18px}
+.brand:hover{opacity:.88}
+.brand-wordmark{
+  height:29px;width:auto;display:block;color:currentColor;
+}
+.foot-brand .brand-wordmark{height:31px}
 
 .links{display:flex;align-items:center;gap:22px;font-family:var(--mf);font-size:.75rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase}
 .links a{
@@ -946,6 +949,68 @@ footer.aeline-foot{max-width:1340px;margin:0 auto;border-radius:26px;background:
 .pmodal-x{position:absolute;top:18px;right:18px;width:34px;height:34px;border-radius:50%;border:1px solid var(--bd);background:var(--soft);color:var(--fg);cursor:pointer;font-weight:700}
 .pmodal-x:hover{background:var(--lime);border-color:var(--lime)}
 
+/* ================= SMART VISITOR COUNTRY TOP TRANSLATION POPUP ================= */
+.tr-toast{
+  position:fixed;top:82px;left:50%;z-index:78;
+  display:inline-flex;align-items:center;gap:9px;
+  padding:6px 7px 6px 10px;border-radius:999px;
+  max-width:calc(100vw - 24px);
+  background:rgba(19,19,19,.9);color:#fff;
+  border:.5px solid rgba(255,255,255,.22);
+  backdrop-filter:blur(20px) saturate(170%);-webkit-backdrop-filter:blur(20px) saturate(170%);
+  box-shadow:0 14px 36px rgba(8,26,54,.24);
+  opacity:0;pointer-events:none;
+  transform:translate3d(-50%,-14px,0) scale(.96);
+  transition:opacity .32s cubic-bezier(.16,1,.3,1),transform .36s cubic-bezier(.16,1,.3,1);
+}
+.tr-toast.show{
+  opacity:1;pointer-events:auto;
+  transform:translate3d(-50%,0,0) scale(1);
+}
+.tr-flag{
+  width:21px;height:21px;border-radius:50%;overflow:hidden;flex:none;
+  display:grid;place-items:center;box-shadow:0 0 0 1.5px rgba(255,255,255,.24);
+}
+.tr-flag svg{width:100%;height:100%;display:block}
+.tr-txt{
+  font-family:var(--hf);font-size:.79rem;font-weight:600;letter-spacing:-.01em;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#f5f7fa;
+}
+.tr-btn{
+  border:0;border-radius:999px;padding:6px 13px;cursor:pointer;flex:none;
+  background:var(--lime);color:var(--dark);
+  font-family:var(--hf);font-size:.75rem;font-weight:700;line-height:1;
+  transition:transform .16s ease,background .18s ease,color .18s ease;
+}
+.tr-btn:hover{transform:scale(.96);background:#fff}
+.tr-toast.is-done .tr-btn{
+  background:rgba(255,255,255,.14);color:#fff;border:.5px solid rgba(255,255,255,.22);
+}
+.tr-toast.is-done .tr-btn:hover{background:var(--lime);color:var(--dark);border-color:var(--lime)}
+.tr-x{
+  width:25px;height:25px;border-radius:50%;border:0;padding:0;cursor:pointer;flex:none;
+  background:rgba(255,255,255,.1);color:rgba(255,255,255,.78);
+  display:grid;place-items:center;font-size:.72rem;line-height:1;
+  transition:background .18s ease,color .18s ease;
+}
+.tr-x:hover{background:rgba(255,255,255,.22);color:#fff}
+
+.foot-langs{display:inline-flex;align-items:center;gap:5px;flex-wrap:wrap}
+.foot-langs button{
+  background:rgba(255,255,255,.07);border:.5px solid rgba(255,255,255,.12);
+  color:rgba(255,255,255,.68);border-radius:999px;padding:3px 8px;
+  font-family:var(--mf);font-size:.66rem;font-weight:600;letter-spacing:.06em;
+  cursor:pointer;transition:background .18s,color .18s,border-color .18s;
+}
+.foot-langs button:hover,.foot-langs button.on{
+  background:var(--lime);border-color:var(--lime);color:var(--dark);
+}
+
+/* Suppress default Google Translate banner for universal fallback languages */
+iframe.goog-te-banner-frame,.goog-te-banner-frame,.skiptranslate,#goog-gt-tt,.goog-te-balloon-frame{display:none!important}
+body{top:0!important}
+font{background:transparent!important;box-shadow:none!important}
+
 .float-wa{
   position:fixed;right:20px;bottom:20px;z-index:85;
   display:inline-flex;align-items:center;gap:11px;
@@ -994,10 +1059,8 @@ footer.aeline-foot{max-width:1340px;margin:0 auto;border-radius:26px;background:
 }
 @media(max-width:860px){
   .nav-wrap{top:14px;padding:0 16px}
-  nav.topbar{padding:6px 8px 6px 12px;gap:8px}
-  .brand{gap:7px}
-  .bmark-logo{width:28px;height:28px;border-radius:8px}
-  .brand span{font-size:.84rem}
+  nav.topbar{padding:6px 8px 6px 14px;gap:8px}
+  .brand-wordmark{height:24px}
   .links{gap:10px;font-size:.66rem}
   .links a[href="#faq"],.links a[href="#process"]{display:none}
   .icon-pill{width:32px;height:32px}
@@ -1092,14 +1155,17 @@ footer.aeline-foot{max-width:1340px;margin:0 auto;border-radius:26px;background:
 
   .c-info,.c-form{padding:24px 20px}
   .avail-pill{font-size:.73rem;padding:6px 11px;gap:7px}
+  .tr-toast{top:68px;padding:5.5px 6px 5.5px 9px;gap:7px}
+  .tr-txt{font-size:.74rem}
+  .tr-btn{padding:5.5px 11px;font-size:.72rem}
   .foot-outer{padding:0 14px 86px}
   footer.aeline-foot{padding:38px 22px 26px}
   .float-wa{right:14px;bottom:14px;padding:10px 16px 10px 13px;font-size:.79rem}
 }
 @media(max-width:390px){
   .nav-wrap{padding:0 10px}
-  nav.topbar{padding:5px 6px 5px 10px;gap:5px}
-  .brand span{font-size:.79rem}
+  nav.topbar{padding:5px 6px 5px 12px;gap:5px}
+  .brand-wordmark{height:21px}
   .nact{gap:5px}
 }
 @media(prefers-reduced-motion:reduce){
@@ -1111,14 +1177,20 @@ footer.aeline-foot{max-width:1340px;margin:0 auto;border-radius:26px;background:
 
 <a class="skip" href="#work">Skip to portfolio</a>
 
+<!-- SMART VISITOR COUNTRY TRANSLATION TOP POPUP -->
+<div class="tr-toast notranslate" id="trToast" translate="no" role="region" aria-label="Language translation">
+  <span class="tr-flag" id="trFlag" aria-hidden="true"></span>
+  <span class="tr-txt" id="trTxt"></span>
+  <button class="tr-btn" id="trBtn" type="button"></button>
+  <button class="tr-x" id="trClose" type="button" aria-label="Dismiss translation prompt">✕</button>
+</div>
+<div id="gtHiddenMount" style="display:none" aria-hidden="true"></div>
+
 <!-- FLOATING AELINE NAVBAR -->
 <div class="nav-wrap">
   <nav class="topbar" id="topbar" aria-label="Main">
-    <a class="brand" href="#top">
-      <span class="bmark-logo" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none"><path d="M5 17L11 7h3.2L8.2 17H5Zm6.8 0L17.8 7H21l-6 10h-3.2Z" fill="#D6FD70"/></svg>
-      </span>
-      <span>Safayet Hossain</span>
+    <a class="brand" href="#top" aria-label="Safayet Hossain — Home">
+      <svg class="brand-wordmark" viewBox="0 0 726 277" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M39.5 2.0L45.0 2.1L56.0 3.6L62.0 5.7L66.0 7.7L71.0 11.6L75.5 17.0L78.5 23.0L80.4 30.0L81.3 42.0L81.0 102.6L79.0 103.2L53.0 104.3L47.0 104.5L46.5 104.0L46.4 39.0L45.3 35.0L44.0 33.6L42.0 33.3L40.0 33.8L38.7 35.0L37.6 37.0L37.3 39.0L37.0 43.0L37.1 88.0L37.7 98.0L38.8 102.0L40.9 106.0L47.1 113.0L70.2 134.0L75.1 141.0L78.5 149.0L80.3 157.0L81.2 168.0L81.3 228.0L80.4 238.0L78.2 246.0L73.4 255.0L68.6 260.0L63.0 264.2L53.0 268.3L43.0 270.3L33.0 271.3L20.0 269.4L12.0 265.2L8.7 262.0L5.5 257.0L3.7 253.0L2.5 248.0L1.8 239.0L2.0 169.0L2.2 166.0L3.0 165.3L34.0 162.6L36.0 162.5L36.7 163.0L36.8 232.0L38.0 236.6L40.0 238.1L42.0 238.3L44.0 237.5L45.4 236.0L46.4 231.0L46.3 175.0L45.4 167.0L44.4 164.0L41.3 158.0L37.1 153.0L22.0 139.5L11.9 129.0L6.6 120.0L3.8 110.0L2.5 97.0L2.5 38.0L3.7 29.0L5.6 23.0L8.7 17.0L13.0 11.7L22.0 5.6L28.0 3.6ZM105.4 5.0L106.0 4.5L156.0 4.5L157.4 5.0L175.6 249.0L175.0 249.5L169.0 250.3L141.0 252.7L137.6 197.0L137.0 196.0L125.0 196.0L124.4 197.0L123.8 205.0L121.2 255.0L88.0 259.6L86.8 259.0ZM183.3 5.0L184.0 4.5L242.0 4.5L243.5 5.0L243.5 36.0L243.0 36.6L219.0 36.7L218.2 37.0L217.9 38.0L217.9 108.0L219.0 108.9L237.0 108.4L238.0 108.4L238.5 109.0L238.5 139.0L238.0 140.5L219.0 141.3L217.8 142.0L217.8 245.0L217.2 246.0L216.0 246.2L184.0 248.6L183.3 248.0ZM260.9 5.0L262.0 4.5L312.0 4.5L313.1 5.0L331.3 237.0L331.5 240.0L331.0 240.7L297.0 241.7L296.3 241.0L292.4 174.0L291.0 173.5L282.0 173.7L281.4 175.0L280.8 184.0L277.5 242.0L277.0 242.5L265.0 243.2L242.7 244.0ZM323.6 5.0L325.0 4.5L359.0 4.5L359.6 5.0L369.8 108.0L371.0 111.5L381.9 5.0L383.0 4.5L416.0 4.5L417.1 5.0L388.6 160.0L388.2 164.0L388.2 240.0L387.0 240.7L354.0 240.7L353.1 240.0L353.1 165.0ZM422.8 5.0L424.0 4.5L481.0 4.5L482.4 5.0L482.4 36.0L481.0 36.7L459.0 36.7L458.0 36.9L457.6 38.0L457.6 105.0L459.0 105.7L478.0 106.4L478.5 108.0L478.5 137.0L478.0 137.7L459.0 137.4L457.6 138.0L457.6 210.0L458.0 210.7L459.0 211.1L482.0 212.5L482.8 213.0L482.8 244.0L482.0 244.5L436.0 242.2L424.0 241.5L422.8 241.0ZM489.5 5.0L490.0 4.5L562.0 4.5L563.5 5.0L563.3 37.0L545.0 37.3L543.8 38.0L543.8 248.0L543.0 248.9L509.4 246.0L509.2 38.0L508.9 37.0L508.0 36.7L490.0 36.7L489.5 36.0ZM601.4 5.0L602.0 4.5L635.0 4.5L636.1 5.0L636.1 114.0L637.0 114.5L647.0 115.3L647.7 114.0L647.7 5.0L649.0 4.5L682.0 4.5L682.5 5.0L682.5 266.0L682.0 266.6L647.8 261.0L647.6 149.0L647.0 147.9L637.0 147.1L636.2 148.0L636.2 259.0L635.0 259.6L632.0 259.3L601.5 255.0ZM131.0 61.2L124.7 166.0L126.0 166.5L137.0 166.5L137.5 166.0L137.3 161.0L132.3 76.0ZM287.0 79.0L284.3 97.0L281.1 106.0L278.4 110.0L276.0 112.4L269.8 116.0L275.0 118.6L278.0 120.7L281.5 125.0L284.3 131.0L287.0 144.0L289.7 131.0L292.6 125.0L297.0 120.0L304.6 116.0L299.0 113.4L297.2 112.0L292.5 106.0L289.7 98.0ZM692.6 222.0L694.0 221.6L720.0 225.7L722.0 226.2L722.8 227.0L722.8 273.0L722.0 273.6L697.0 269.3L692.6 268.0Z"/></svg>
     </a>
     <div class="links">
       <a class="on" href="#top" data-hsec="top">Home</a>
@@ -1768,11 +1840,8 @@ footer.aeline-foot{max-width:1340px;margin:0 auto;border-radius:26px;background:
   <footer class="aeline-foot">
     <div class="foot-top">
       <div class="foot-brand">
-        <a class="brand" href="#top" style="color:#fff">
-          <span class="bmark-logo" style="background:#1e2128" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none"><path d="M5 17L11 7h3.2L8.2 17H5Zm6.8 0L17.8 7H21l-6 10h-3.2Z" fill="#D6FD70"/></svg>
-          </span>
-          <span>Safayet Hossain</span>
+        <a class="brand" href="#top" style="color:#fff" aria-label="Safayet Hossain — Back to top">
+          <svg class="brand-wordmark" viewBox="0 0 726 277" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M39.5 2.0L45.0 2.1L56.0 3.6L62.0 5.7L66.0 7.7L71.0 11.6L75.5 17.0L78.5 23.0L80.4 30.0L81.3 42.0L81.0 102.6L79.0 103.2L53.0 104.3L47.0 104.5L46.5 104.0L46.4 39.0L45.3 35.0L44.0 33.6L42.0 33.3L40.0 33.8L38.7 35.0L37.6 37.0L37.3 39.0L37.0 43.0L37.1 88.0L37.7 98.0L38.8 102.0L40.9 106.0L47.1 113.0L70.2 134.0L75.1 141.0L78.5 149.0L80.3 157.0L81.2 168.0L81.3 228.0L80.4 238.0L78.2 246.0L73.4 255.0L68.6 260.0L63.0 264.2L53.0 268.3L43.0 270.3L33.0 271.3L20.0 269.4L12.0 265.2L8.7 262.0L5.5 257.0L3.7 253.0L2.5 248.0L1.8 239.0L2.0 169.0L2.2 166.0L3.0 165.3L34.0 162.6L36.0 162.5L36.7 163.0L36.8 232.0L38.0 236.6L40.0 238.1L42.0 238.3L44.0 237.5L45.4 236.0L46.4 231.0L46.3 175.0L45.4 167.0L44.4 164.0L41.3 158.0L37.1 153.0L22.0 139.5L11.9 129.0L6.6 120.0L3.8 110.0L2.5 97.0L2.5 38.0L3.7 29.0L5.6 23.0L8.7 17.0L13.0 11.7L22.0 5.6L28.0 3.6ZM105.4 5.0L106.0 4.5L156.0 4.5L157.4 5.0L175.6 249.0L175.0 249.5L169.0 250.3L141.0 252.7L137.6 197.0L137.0 196.0L125.0 196.0L124.4 197.0L123.8 205.0L121.2 255.0L88.0 259.6L86.8 259.0ZM183.3 5.0L184.0 4.5L242.0 4.5L243.5 5.0L243.5 36.0L243.0 36.6L219.0 36.7L218.2 37.0L217.9 38.0L217.9 108.0L219.0 108.9L237.0 108.4L238.0 108.4L238.5 109.0L238.5 139.0L238.0 140.5L219.0 141.3L217.8 142.0L217.8 245.0L217.2 246.0L216.0 246.2L184.0 248.6L183.3 248.0ZM260.9 5.0L262.0 4.5L312.0 4.5L313.1 5.0L331.3 237.0L331.5 240.0L331.0 240.7L297.0 241.7L296.3 241.0L292.4 174.0L291.0 173.5L282.0 173.7L281.4 175.0L280.8 184.0L277.5 242.0L277.0 242.5L265.0 243.2L242.7 244.0ZM323.6 5.0L325.0 4.5L359.0 4.5L359.6 5.0L369.8 108.0L371.0 111.5L381.9 5.0L383.0 4.5L416.0 4.5L417.1 5.0L388.6 160.0L388.2 164.0L388.2 240.0L387.0 240.7L354.0 240.7L353.1 240.0L353.1 165.0ZM422.8 5.0L424.0 4.5L481.0 4.5L482.4 5.0L482.4 36.0L481.0 36.7L459.0 36.7L458.0 36.9L457.6 38.0L457.6 105.0L459.0 105.7L478.0 106.4L478.5 108.0L478.5 137.0L478.0 137.7L459.0 137.4L457.6 138.0L457.6 210.0L458.0 210.7L459.0 211.1L482.0 212.5L482.8 213.0L482.8 244.0L482.0 244.5L436.0 242.2L424.0 241.5L422.8 241.0ZM489.5 5.0L490.0 4.5L562.0 4.5L563.5 5.0L563.3 37.0L545.0 37.3L543.8 38.0L543.8 248.0L543.0 248.9L509.4 246.0L509.2 38.0L508.9 37.0L508.0 36.7L490.0 36.7L489.5 36.0ZM601.4 5.0L602.0 4.5L635.0 4.5L636.1 5.0L636.1 114.0L637.0 114.5L647.0 115.3L647.7 114.0L647.7 5.0L649.0 4.5L682.0 4.5L682.5 5.0L682.5 266.0L682.0 266.6L647.8 261.0L647.6 149.0L647.0 147.9L637.0 147.1L636.2 148.0L636.2 259.0L635.0 259.6L632.0 259.3L601.5 255.0ZM131.0 61.2L124.7 166.0L126.0 166.5L137.0 166.5L137.5 166.0L137.3 161.0L132.3 76.0ZM287.0 79.0L284.3 97.0L281.1 106.0L278.4 110.0L276.0 112.4L269.8 116.0L275.0 118.6L278.0 120.7L281.5 125.0L284.3 131.0L287.0 144.0L289.7 131.0L292.6 125.0L297.0 120.0L304.6 116.0L299.0 113.4L297.2 112.0L292.5 106.0L289.7 98.0ZM692.6 222.0L694.0 221.6L720.0 225.7L722.0 226.2L722.8 227.0L722.8 273.0L722.0 273.6L697.0 269.3L692.6 268.0Z"/></svg>
         </a>
         <p>AI UGC video creator &amp; retention editor helping e-commerce brands scale with high-converting 9:16 creatives — 450+ video ads delivered.</p>
         <div class="soc-btns">
@@ -1814,7 +1883,15 @@ footer.aeline-foot{max-width:1340px;margin:0 auto;border-radius:26px;background:
 
     <div class="foot-bot">
       <span>© <span id="yr">2026</span> Safayet Hossain. All rights reserved.</span>
-      <span>AI UGC · 3D Animation · Retention Video Editing</span>
+      <div class="foot-langs notranslate" translate="no" aria-label="Switch language">
+        <button type="button" class="on" data-set-lang="en">EN</button>
+        <button type="button" data-set-lang="es">ES</button>
+        <button type="button" data-set-lang="it">IT</button>
+        <button type="button" data-set-lang="de">DE</button>
+        <button type="button" data-set-lang="fr">FR</button>
+        <button type="button" data-set-lang="nl">NL</button>
+        <button type="button" data-set-lang="pt">PT</button>
+      </div>
     </div>
   </footer>
 </div>
@@ -2968,6 +3045,308 @@ document.querySelectorAll('#about,#process').forEach(function(secEl){
   window.addEventListener('scroll',onScroll,{passive:true});
   window.addEventListener('resize',onScroll,{passive:true});
   onScroll();
+})();
+
+// 7. Smart Visitor Country / Language Detection & Top Translation Popup (Spain, Italy, Germany, France, Netherlands, Portugal, Sweden + Global Fallback)
+(function(){
+  var I18N = {"meta":{"es":{"name":"Español","prompt":"¿Ver el sitio en Español?","btn":"Traducir","done":"Traducido al Español","orig":"English","flag":"ES"},"it":{"name":"Italiano","prompt":"Vedere il sito in Italiano?","btn":"Traduci","done":"Tradotto in Italiano","orig":"English","flag":"IT"},"de":{"name":"Deutsch","prompt":"Website auf Deutsch ansehen?","btn":"Übersetzen","done":"Auf Deutsch übersetzt","orig":"English","flag":"DE"},"fr":{"name":"Français","prompt":"Voir le site en Français ?","btn":"Traduire","done":"Traduit en Français","orig":"English","flag":"FR"},"nl":{"name":"Nederlands","prompt":"Site in het Nederlands bekijken?","btn":"Vertalen","done":"Vertaald naar Nederlands","orig":"English","flag":"NL"},"pt":{"name":"Português","prompt":"Ver o site em Português?","btn":"Traduzir","done":"Traduzido para Português","orig":"English","flag":"PT"},"sv":{"name":"Svenska","prompt":"Visa sidan på Svenska?","btn":"Översätt","done":"Översatt till Svenska","orig":"English","flag":"SE"}},"heroH1":{"es":"<span class=\"w-word\" style=\"--d:20ms\">Anuncios</span> <span class=\"w-word serif-it\" style=\"--d:85ms\">AI&nbsp;UGC</span> <span class=\"w-word serif-it\" style=\"--d:145ms\">&amp;&nbsp;video</span><br><span class=\"w-word\" style=\"--d:210ms\">que&nbsp;frenan</span> <span class=\"w-word\" style=\"--d:275ms\">el&nbsp;scroll</span>","it":"<span class=\"w-word\" style=\"--d:20ms\"> Video&nbsp;ads</span> <span class=\"w-word serif-it\" style=\"--d:85ms\">AI&nbsp;UGC</span><br><span class=\"w-word\" style=\"--d:155ms\">che&nbsp;fermano</span> <span class=\"w-word serif-it\" style=\"--d:225ms\">lo&nbsp;scroll</span>","de":"<span class=\"w-word\" style=\"--d:20ms\">Scroll-stoppende</span><br><span class=\"w-word serif-it\" style=\"--d:110ms\">AI&nbsp;UGC</span> <span class=\"w-word serif-it\" style=\"--d:175ms\">&amp;&nbsp;Video</span> <span class=\"w-word\" style=\"--d:245ms\">Ads</span>","fr":"<span class=\"w-word\" style=\"--d:20ms\">Des&nbsp;pubs</span> <span class=\"w-word serif-it\" style=\"--d:85ms\">AI&nbsp;UGC</span> <span class=\"w-word serif-it\" style=\"--d:145ms\">&amp;&nbsp;vidéo</span><br><span class=\"w-word\" style=\"--d:210ms\">qui&nbsp;captent</span> <span class=\"w-word\" style=\"--d:275ms\">l’attention</span>","nl":"<span class=\"w-word\" style=\"--d:20ms\">Scroll-stoppende</span><br><span class=\"w-word serif-it\" style=\"--d:110ms\">AI&nbsp;UGC</span> <span class=\"w-word serif-it\" style=\"--d:175ms\">&amp;&nbsp;video</span> <span class=\"w-word\" style=\"--d:245ms\">ads</span>","pt":"<span class=\"w-word\" style=\"--d:20ms\">Anúncios</span> <span class=\"w-word serif-it\" style=\"--d:85ms\">AI&nbsp;UGC</span> <span class=\"w-word serif-it\" style=\"--d:145ms\">&amp;&nbsp;vídeo</span><br><span class=\"w-word\" style=\"--d:210ms\">que&nbsp;param</span> <span class=\"w-word\" style=\"--d:275ms\">o&nbsp;scroll</span>","sv":"<span class=\"w-word\" style=\"--d:20ms\">Scroll-stoppande</span><br><span class=\"w-word serif-it\" style=\"--d:110ms\">AI&nbsp;UGC</span> <span class=\"w-word serif-it\" style=\"--d:175ms\">&amp;&nbsp;video</span> <span class=\"w-word\" style=\"--d:245ms\">ads</span>"},"dict":{"es":{"Skip to portfolio":"Ir al portafolio","Home":"Inicio","About":"Sobre mí","Portfolio":"Portafolio","Services":"Servicios","Workflow":"Proceso","Reviews":"Reseñas","FAQ":"FAQ","Let’s Talk":"Hablemos","Contact":"Contacto","Available · Reply in 1 hour":"Disponible · Respuesta en 1 h","Hi, I’m Safayet Hossain — I turn your product photos and script into high-retention 9:16 video ads for Reels, TikTok and Shorts, with zero shoots or product shipping.":"Hola, soy Safayet Hossain — convierto las fotos de tu producto y tu guion en anuncios de video 9:16 de alta retención para Reels, TikTok y Shorts, sin rodajes ni envío de productos.","Watch AI Ads":"Ver anuncios IA","Work With Me":"Trabaja conmigo","Rated 4.9/5 by founders · 450+ video ads delivered":"Valorado 4.9/5 por fundadores · +450 anuncios entregados","Creative work trusted by fast-growing DTC brands":"Creatividades en las que confían marcas DTC en rápido crecimiento","About Safayet":"Sobre Safayet","Helping e-commerce brands scale with":"Ayudando a marcas e-commerce a escalar con","lifelike AI video":"video IA realista","and":"y narrativa","retention-first":"de alta retención","storytelling":"que convierte","DTC brands collaborated with directly 1-on-1 across skincare, supplements, wellness & tech.":"Marcas DTC atendidas directamente 1 a 1 en skincare, suplementos, bienestar y tecnología.","Global Client Footprint":"Alcance Global de Clientes","Brands served worldwide":"Marcas atendidas en el mundo","Drag · Pinch to zoom":"Arrastra · Pellizca para zoom","Video Ads Delivered":"Anuncios de Video Entregados","Crafted and edited over 1+ year for paid social feeds across Meta Reels, TikTok and YouTube Shorts.":"Creados y editados durante +1 año para campañas de pago en Meta Reels, TikTok y YouTube Shorts.","Single-Ad Turnaround":"Entrega por Anuncio","From your product link and script to a ready-to-launch 9:16 vertical creative across 6+ ad styles.":"Desde el enlace de tu producto y guion hasta un creativo vertical 9:16 listo para publicar en +6 estilos.","Selected Portfolio":"Portafolio Destacado","Featured":"Anuncios en","video work":"video 9:16","built to convert":"creados para convertir","Hover or tap any 9:16 reel below to preview inline with full audio and clean visuals.":"Pasa el cursor o toca cualquier reel 9:16 para reproducirlo aquí mismo con audio y sin subtítulos.","Request Custom Ad":"Pedir anuncio a medida","All Work (6)":"Todos (6)","3D Cartoon":"3D Cartoon","Mascot":"Mascota","Expert Review":"Reseña Experta","AI Drama":"Drama IA","B-Roll AI UGC Ad":"Anuncio AI UGC B-Roll","Real-life product scenes cut tightly to a natural persuasive voiceover.":"Escenas realistas de producto editadas al ritmo de una locución natural y persuasiva.","Play inline with audio ▶":"Reproducir aquí con audio ▶","Stop playback ■":"Detener video ■","Resume inline ▶":"Reanudar video ▶","3D Animation":"Animación 3D","3D Cartoon AI Ad":"Anuncio IA Cartoon 3D","A playful 3D character story that visualizes and explains the product.":"Una historia con personajes 3D que visualiza y explica el beneficio del producto.","Mascot Explainer":"Mascota Explicativa","Dr. Pickle Mascot Explainer Ad":"Anuncio Mascota Dr. Pickle","A custom talking brand mascot that hooks viewers and educates fast.":"Una mascota parlante personalizada que engancha al instante y educa rápido.","Expert Review UGC":"UGC Reseña Experta","Expert’s Review AI UGC Ad":"Anuncio UGC Reseña de Experto","An authoritative presenter on camera building instant buyer trust.":"Un presentador experto frente a cámara que genera confianza inmediata.","Mini Movie AI Drama Ad":"Mini Película Drama IA","A short cinematic story with a curiosity hook, twist and product payoff.":"Micro-historia cinematográfica con gancho de curiosidad, giro y solución con tu producto.","Podcast AI UGC Ads":"Anuncio AI UGC Estilo Podcast","A natural podcast conversation that unpacks product benefits organically.":"Conversación natural de podcast que presenta los beneficios de forma orgánica.","Services & Craft":"Servicios y Especialidad","Every winning ad format,":"Cada formato ganador,","crafted":"creado","end to end":"de principio a fin","From lifelike AI presenters and talking mascots to fast-paced retention edits — handled seamlessly from script to final 9:16 cut.":"Desde presentadores IA realistas y mascotas 3D hasta edición de retención rápida — del guion al corte final 9:16.","Discuss Your Product":"Hablar de tu producto","Lifelike AI UGC":"AI UGC Realista","Authentic presenters and product stories crafted directly from your store photos and script.":"Presentadores auténticos e historias de producto creadas desde las fotos de tu tienda y tu guion.","B-Roll Product UGC":"UGC B-Roll de Producto","Expert & Doctor Reviews":"Reseñas de Expertos y Doctores","Podcast & Mini-Drama":"Podcast y Mini-Drama","3D & Mascot Worlds":"Mundos 3D y Mascotas","Thumb-stopping animated characters and brand mascots that explain complex benefits fast.":"Personajes animados y mascotas de marca que explican beneficios complejos en segundos.","3D Cartoon Brand Stories":"Historias 3D de Marca","Talking Brand Mascots":"Mascotas Parlantes","Custom Environments & Shots":"Escenarios y Planos a Medida","Retention Post-Production":"Edición de Alta Retención","Fast-paced direct-response editing engineered to hold attention from hook to CTA.":"Edición ágil de respuesta directa diseñada para retener desde el gancho hasta el CTA.","Natural Voiceover & Sound Design":"Locución Natural y Diseño Sonoro","Kinetic Captions & Visual Hooks":"Subtítulos Dinámicos y Ganchos","Feed-Ready 9:16 Delivery":"Entrega 9:16 Lista para Publicar","Core DTC Niches Served:":"Nichos DTC Principales:","Health & Supplements":"Salud y Suplementos","Beauty & Skincare":"Belleza y Skincare","Wellness & Fitness":"Bienestar y Fitness","E-commerce & Gadgets":"E-commerce y Gadgets","Apps & Digital Brands":"Apps y Marcas Digitales","Creative Workflow":"Flujo de Trabajo","From product link to":"Del enlace del producto al","ready-to-post":"anuncio listo","ad in 4 steps":"en 4 pasos","A fast, direct 1-on-1 workflow built for rapid creative testing — zero filming or product shipping.":"Un flujo directo 1 a 1 pensado para testear creativos rápido — sin rodajes ni envíos físicos.","STEP 01":"PASO 01","Product & Script":"Producto y Guion","Send your product link or photos and script — zero physical product shipping needed.":"Envía el enlace o fotos de tu producto y el guion — sin enviar inventario físico.","STEP 02":"PASO 02","Characters & Scenes":"Personajes y Escenas","I craft the AI presenter, 3D mascot, custom locations and clean product shots.":"Diseño el presentador IA, mascota 3D, escenarios y planos limpios de tu producto.","STEP 03":"PASO 03","Retention Edit":"Edición de Retención","Rhythmic cuts layered with lifelike voiceover, kinetic captions, music and SFX.":"Cortes rítmicos con voz natural, subtítulos dinámicos, música y efectos de sonido.","STEP 04":"PASO 04","9:16 Delivery":"Entrega 9:16","Ready-to-post vertical creatives formatted for Meta Reels, TikTok and Shorts.":"Creativos verticales listos para lanzar en Meta Reels, TikTok y YouTube Shorts.","Why AI video ads":"Por qué anuncios con IA","AI Video Ads":"Anuncios Video IA","Traditional Shoots":"Rodajes Tradicionales","Setup & Logistics":"Logística y Preparación","No shoots, no creators, no product shipping":"Sin rodajes, sin creadores, sin envío de productos","Shipping products & chasing creators":"Enviar productos y perseguir creadores","Turnaround Speed":"Velocidad de Entrega","24h per single video · Steady weekly batches":"24h por video individual · Lotes semanales constantes","2 to 4 weeks per round":"2 a 4 semanas por ronda","Production Overhead":"Coste de Producción","Zero creator buyouts, reshoots or studio fees":"Cero derechos de creador, regrabaciones o estudio","High creator fees, reshoots & retainers":"Altas tarifas de creadores y regrabaciones","Creative Variety":"Variedad Creativa","6+ distinct ad styles from one specialist":"+6 estilos de anuncio con un solo especialista","One creator, one camera angle":"Un creador, un solo ángulo de cámara","Testimonials":"Testimonios","What founders say":"Lo que dicen los fundadores","about":"sobre","working together":"trabajar juntos","Direct feedback from e-commerce brand owners running my 9:16 creatives across Meta, TikTok and Shorts.":"Opiniones reales de fundadores e-commerce que escalan con mis creativos 9:16 en Meta, TikTok y Shorts.","Show more testimonials":"Ver más testimonios","Show fewer testimonials":"Ver menos testimonios","Quick answers before":"Respuestas rápidas antes de","we kick off":"empezar","Have a specific product or creative angle in mind? Message me directly on WhatsApp for a fast reply.":"¿Tienes un producto o ángulo creativo en mente? Escríbeme por WhatsApp para una respuesta rápida.","Ask on WhatsApp":"Consultar por WhatsApp","What do I need to send you to get started?":"¿Qué necesito enviarte para empezar?","Just your product link or clear product photos along with your script or key talking points. No physical product shipping is ever required.":"Solo el enlace de tu producto o fotos claras junto con tu guion o puntos clave. Nunca hace falta enviar productos físicos.","Which video ad styles can I request?":"¿Qué estilos de anuncios en video puedo pedir?","Any format in my portfolio — B-roll UGC, 3D cartoon animation, talking mascot explainer, expert review, mini-movie AI drama or podcast UGC. You can mix styles freely across batches.":"Cualquier formato de mi portafolio: B-roll UGC, animación 3D, mascota parlante, reseña de experto, mini-drama IA o podcast UGC.","How fast is delivery?":"¿Qué tan rápida es la entrega?","Single video orders take roughly 1 day per video, while multi-video batches deliver on a steady weekly schedule agreed upfront.":"Los pedidos individuales tardan aprox. 1 día por video; los lotes múltiples se entregan semanalmente.","Are revisions and commercial ad rights included?":"¿Incluye revisiones y derechos comerciales?","Yes — full commercial ad rights for Meta Reels, TikTok and YouTube Shorts are included, along with fast in-scope revisions to fine-tune hooks, captions and pacing.":"Sí — incluye 100% de derechos comerciales para Meta Reels, TikTok y Shorts, además de revisiones rápidas de ganchos, subtítulos y ritmo.","450+ ads crafted for 30+ brands":"+450 anuncios creados para +30 marcas","Turn your product into":"Convierte tu producto en","9:16 video ads":"anuncios 9:16","Share your product link and script — I’ll craft the AI presenters, 3D scenes, natural voiceover and retention edit, ready to launch on paid social.":"Comparte el enlace de tu producto y guion — crearé los presentadores IA, escenas 3D, voz natural y edición de retención lista para lanzar.","Chat on WhatsApp":"Chatear en WhatsApp","Available for new projects · Reply in 1 hour":"Disponible para proyectos · Respuesta en 1 hora","Get In Touch":"Contacto Directo","Let’s build your next":"Creemos tu próximo","winning ad":"anuncio ganador","Work directly 1-on-1 with Safayet Hossain — reach out anytime via WhatsApp, Email or LinkedIn.":"Trabaja directamente 1 a 1 con Safayet Hossain — escríbeme por WhatsApp, Email o LinkedIn.","Email Address":"Correo Electrónico","WhatsApp Direct":"WhatsApp Directo","LinkedIn Profile":"Perfil de LinkedIn","Connect on Social:":"Conecta en redes:","Send a quick project brief":"Envía un brief rápido","Fill out your product details below to message Safayet directly on WhatsApp or Email.":"Completa los datos de tu producto para contactar a Safayet por WhatsApp o Email.","Full Name":"Nombre Completo","Brand or Product Link":"Marca o Enlace del Producto","Ad Format & Project Details":"Formato y Detalles del Proyecto","Send Brief":"Enviar Brief","Send via Email":"Enviar por Email","Copy Email":"Copiar Email","Not sure which AI ad style fits your product best?":"¿No sabes qué estilo de anuncio IA encaja mejor con tu producto?","Drop your product link on":"Envía el enlace de tu tienda por","and I’ll share 2 custom AI ad hook ideas before we start.":"y te compartiré 2 ideas de ganchos IA personalizados antes de empezar.","AI UGC video creator & retention editor helping e-commerce brands scale with high-converting 9:16 creatives — 450+ video ads delivered.":"Creador de video AI UGC y editor de retención ayudando a marcas e-commerce a escalar con creativos 9:16 — +450 anuncios entregados.","Navigation":"Navegación","Founder Reviews":"Reseñas de Clientes","Direct & Policies":"Contacto y Políticas","Delivery Terms":"Plazos de Entrega","Revision Policy":"Política de Revisiones","Commercial Usage Rights":"Derechos Comerciales","Confidentiality & NDA":"Confidencialidad y NDA","Safayet Hossain. All rights reserved.":"Safayet Hossain. Todos los derechos reservados.","Chat with me":"Chatea conmigo","PH::e.g. Lorenzo Conti":"ej. Carlos Mendoza","PH::e.g. yourstore.com / Skincare Serum":"ej. tutienda.com / Sérum Facial","PH::Tell me which ad style you want (B-Roll, 3D Cartoon, Mascot, Expert, Drama, Podcast) and how many videos you need...":"Cuéntame qué estilo de anuncio buscas (B-Roll, 3D Cartoon, Mascota, Experto, Drama, Podcast) y cuántos videos necesitas..."},"it":{"Skip to portfolio":"Vai al portfolio","Home":"Home","About":"Chi sono","Portfolio":"Portfolio","Services":"Servizi","Workflow":"Processo","Reviews":"Recensioni","FAQ":"FAQ","Let’s Talk":"Parliamone","Contact":"Contatti","Available · Reply in 1 hour":"Disponibile · Risposta in 1 ora","Hi, I’m Safayet Hossain — I turn your product photos and script into high-retention 9:16 video ads for Reels, TikTok and Shorts, with zero shoots or product shipping.":"Ciao, sono Safayet Hossain — trasformo le foto del tuo prodotto e lo script in video ads 9:16 ad alta retention per Reels, TikTok e Shorts, senza riprese né spedizioni.","Watch AI Ads":"Guarda gli AI Ads","Work With Me":"Lavora con me","Rated 4.9/5 by founders · 450+ video ads delivered":"Valutato 4.9/5 dai founder · 450+ video ads consegnati","Creative work trusted by fast-growing DTC brands":"Creatività scelte da brand DTC ed e-commerce in rapida crescita","About Safayet":"Chi è Safayet","Helping e-commerce brands scale with":"Aiuto i brand e-commerce a scalare con","lifelike AI video":"video AI realistici","and":"e storytelling","retention-first":"ad alta retention","storytelling":"orientato alle vendite","DTC brands collaborated with directly 1-on-1 across skincare, supplements, wellness & tech.":"Brand DTC seguiti direttamente 1-a-1 nei settori skincare, integratori, wellness e tech.","Global Client Footprint":"Clienti nel Mondo","Brands served worldwide":"Brand serviti a livello globale","Drag · Pinch to zoom":"Trascina · Pizzica per zoom","Video Ads Delivered":"Video Ads Consegnati","Crafted and edited over 1+ year for paid social feeds across Meta Reels, TikTok and YouTube Shorts.":"Realizzati e montati in oltre 1 anno per campagne paid social su Meta Reels, TikTok e YouTube Shorts.","Single-Ad Turnaround":"Consegna Singolo Video","From your product link and script to a ready-to-launch 9:16 vertical creative across 6+ ad styles.":"Dal link del prodotto e script a una creatività verticale 9:16 pronta al lancio in 6+ formati.","Selected Portfolio":"Portfolio Selezionato","Featured":"Creatività","video work":"video 9:16","built to convert":"pensate per convertire","Hover or tap any 9:16 reel below to preview inline with full audio and clean visuals.":"Passa il mouse o tocca qualsiasi reel 9:16 qui sotto per riprodurlo inline con audio attivo.","Request Custom Ad":"Richiedi un Video Ad","All Work (6)":"Tutti (6)","Mascot":"Mascotte","Expert Review":"Recensione Esperto","B-Roll AI UGC Ad":"Video Ad AI UGC B-Roll","Real-life product scenes cut tightly to a natural persuasive voiceover.":"Scene realistiche del prodotto montate a ritmo su un voiceover naturale e persuasivo.","Play inline with audio ▶":"Riproduci qui con audio ▶","Stop playback ■":"Ferma video ■","Resume inline ▶":"Riprendi video ▶","3D Animation":"Animazione 3D","3D Cartoon AI Ad":"Video Ad Cartoon 3D AI","A playful 3D character story that visualizes and explains the product.":"Una storia animata in 3D che visualizza e spiega i benefici del prodotto.","Mascot Explainer":"Mascotte Explainer","Dr. Pickle Mascot Explainer Ad":"Video Ad Mascotte Dr. Pickle","A custom talking brand mascot that hooks viewers and educates fast.":"Una mascotte parlante su misura che cattura l’attenzione e spiega subito il valore.","Expert Review UGC":"UGC Recensione Esperto","Expert’s Review AI UGC Ad":"AI UGC Recensione dell’Esperto","An authoritative presenter on camera building instant buyer trust.":"Un presentatore autorevole in camera che costruisce fiducia immediata.","Mini Movie AI Drama Ad":"Mini-Film AI Drama Ad","A short cinematic story with a curiosity hook, twist and product payoff.":"Breve storia cinematografica con hook di curiosità, colpo di scena e prodotto finale.","Podcast AI UGC Ads":"Video Ad AI UGC Podcast","A natural podcast conversation that unpacks product benefits organically.":"Una conversazione podcast naturale che presenta i benefici in modo autentico.","Services & Craft":"Servizi e Formati","Every winning ad format,":"Ogni formato vincente,","crafted":"curato","end to end":"dalla A alla Z","From lifelike AI presenters and talking mascots to fast-paced retention edits — handled seamlessly from script to final 9:16 cut.":"Dai presentatori AI realistici e mascotte 3D al montaggio ad alta retention — dallo script al taglio 9:16 finale.","Discuss Your Product":"Parliamo del tuo prodotto","Lifelike AI UGC":"AI UGC Realistico","Authentic presenters and product stories crafted directly from your store photos and script.":"Presentatori autentici e storie prodotto creati direttamente dalle foto del tuo store e dallo script.","B-Roll Product UGC":"UGC B-Roll di Prodotto","Expert & Doctor Reviews":"Recensioni Esperti e Medici","Podcast & Mini-Drama":"Podcast e Mini-Drama","3D & Mascot Worlds":"Mondi 3D e Mascotte","Thumb-stopping animated characters and brand mascots that explain complex benefits fast.":"Personaggi animati e mascotte che spiegano benefici complessi in pochi secondi.","3D Cartoon Brand Stories":"Storie Brand Cartoon 3D","Talking Brand Mascots":"Mascotte Parlanti","Custom Environments & Shots":"Ambientazioni e Inquadrature Custom","Retention Post-Production":"Post-Produzione Retention","Fast-paced direct-response editing engineered to hold attention from hook to CTA.":"Montaggio direct-response ritmato per trattenere l’attenzione dall’hook alla CTA.","Natural Voiceover & Sound Design":"Voiceover Naturale e Sound Design","Kinetic Captions & Visual Hooks":"Sottotitoli Dinamici e Visual Hook","Feed-Ready 9:16 Delivery":"Consegna 9:16 Pronta per i Feed","Core DTC Niches Served:":"Nicchie DTC Principali:","Health & Supplements":"Salute e Integratori","Beauty & Skincare":"Beauty e Skincare","Wellness & Fitness":"Wellness e Fitness","E-commerce & Gadgets":"E-commerce e Gadget","Apps & Digital Brands":"App e Brand Digitali","Creative Workflow":"Flusso Creativo","From product link to":"Dal link del prodotto al","ready-to-post":"video pronto","ad in 4 steps":"in 4 step","A fast, direct 1-on-1 workflow built for rapid creative testing — zero filming or product shipping.":"Un flusso 1-a-1 rapido per testare creatività velocemente — zero riprese e zero spedizioni.","Product & Script":"Prodotto e Script","Send your product link or photos and script — zero physical product shipping needed.":"Invia il link o le foto del prodotto e lo script — nessuna spedizione fisica richiesta.","Characters & Scenes":"Personaggi e Scene","I craft the AI presenter, 3D mascot, custom locations and clean product shots.":"Realizzo il presentatore AI, la mascotte 3D, le location e gli scatti prodotto puliti.","Retention Edit":"Montaggio Retention","Rhythmic cuts layered with lifelike voiceover, kinetic captions, music and SFX.":"Tagli ritmati con voiceover realistico, sottotitoli dinamici, musica ed effetti sonori.","9:16 Delivery":"Consegna 9:16","Ready-to-post vertical creatives formatted for Meta Reels, TikTok and Shorts.":"Creatività verticali pronte da pubblicare su Meta Reels, TikTok e YouTube Shorts.","Why AI video ads":"Perché scegliere AI Video Ads","Traditional Shoots":"Shooting Tradizionali","Setup & Logistics":"Setup e Logistica","No shoots, no creators, no product shipping":"Zero riprese, zero creator, zero spedizioni prodotto","Shipping products & chasing creators":"Spedire prodotti e rincorrere i creator","Turnaround Speed":"Tempi di Consegna","24h per single video · Steady weekly batches":"24h per singolo video · Batch settimanali costanti","2 to 4 weeks per round":"Da 2 a 4 settimane per round","Production Overhead":"Costi di Produzione","Zero creator buyouts, reshoots or studio fees":"Zero buyout creator, reshoot o costi di studio","High creator fees, reshoots & retainers":"Fee elevate per creator, reshoot e retainer","Creative Variety":"Varietà Creativa","6+ distinct ad styles from one specialist":"6+ stili di video ad da un unico specialista","One creator, one camera angle":"Un solo creator, una sola inquadratura","Testimonials":"Testimonianze","What founders say":"Cosa dicono i founder","about":"sul","working together":"lavorare insieme","Direct feedback from e-commerce brand owners running my 9:16 creatives across Meta, TikTok and Shorts.":"Feedback diretto dai founder e-commerce che usano le mie creatività 9:16 su Meta, TikTok e Shorts.","Show more testimonials":"Mostra altre recensioni","Show fewer testimonials":"Mostra meno recensioni","Quick answers before":"Risposte rapide prima di","we kick off":"iniziare","Have a specific product or creative angle in mind? Message me directly on WhatsApp for a fast reply.":"Hai un prodotto o un angolo creativo in mente? Scrivimi su WhatsApp per una risposta rapida.","Ask on WhatsApp":"Chiedi su WhatsApp","What do I need to send you to get started?":"Cosa devo inviarti per iniziare?","Just your product link or clear product photos along with your script or key talking points. No physical product shipping is ever required.":"Solo il link del prodotto o foto nitide insieme allo script o ai punti chiave. Non serve mai spedire il prodotto fisico.","Which video ad styles can I request?":"Quali stili di video ad posso richiedere?","Any format in my portfolio — B-roll UGC, 3D cartoon animation, talking mascot explainer, expert review, mini-movie AI drama or podcast UGC. You can mix styles freely across batches.":"Qualsiasi formato del portfolio: B-roll UGC, cartoon 3D, mascotte parlante, recensione esperto, mini-film AI drama o podcast UGC.","How fast is delivery?":"Quanto è veloce la consegna?","Single video orders take roughly 1 day per video, while multi-video batches deliver on a steady weekly schedule agreed upfront.":"I video singoli richiedono circa 1 giorno per video; i pacchetti multipli seguono un calendario settimanale.","Are revisions and commercial ad rights included?":"Revisioni e diritti commerciali sono inclusi?","Yes — full commercial ad rights for Meta Reels, TikTok and YouTube Shorts are included, along with fast in-scope revisions to fine-tune hooks, captions and pacing.":"Sì — 100% diritti commerciali per Meta Reels, TikTok e Shorts inclusi, con revisioni rapide su hook, sottotitoli e ritmo.","450+ ads crafted for 30+ brands":"450+ ads realizzati per 30+ brand","Turn your product into":"Trasforma il tuo prodotto in","9:16 video ads":"video ads 9:16","Share your product link and script — I’ll craft the AI presenters, 3D scenes, natural voiceover and retention edit, ready to launch on paid social.":"Invia link prodotto e script — creerò presentatori AI, scene 3D, voiceover naturale e montaggio retention pronto al lancio.","Chat on WhatsApp":"Scrivimi su WhatsApp","Available for new projects · Reply in 1 hour":"Disponibile per nuovi progetti · Risposta in 1 ora","Get In Touch":"Contattami","Let’s build your next":"Creiamo il tuo prossimo","winning ad":"video ad vincente","Work directly 1-on-1 with Safayet Hossain — reach out anytime via WhatsApp, Email or LinkedIn.":"Lavora direttamente 1-a-1 con Safayet Hossain — contattami su WhatsApp, Email o LinkedIn.","Email Address":"Indirizzo Email","WhatsApp Direct":"WhatsApp Diretto","LinkedIn Profile":"Profilo LinkedIn","Connect on Social:":"Social diretti:","Send a quick project brief":"Invia un breve brief","Fill out your product details below to message Safayet directly on WhatsApp or Email.":"Inserisci i dettagli del tuo prodotto per scrivere direttamente a Safayet su WhatsApp o Email.","Full Name":"Nome e Cognome","Brand or Product Link":"Brand o Link Prodotto","Ad Format & Project Details":"Formato Ad e Dettagli Progetto","Send Brief":"Invia Brief","Send via Email":"Invia via Email","Copy Email":"Copia Email","Not sure which AI ad style fits your product best?":"Non sai quale formato AI è più adatto al tuo prodotto?","Drop your product link on":"Invia il link del tuo store su","and I’ll share 2 custom AI ad hook ideas before we start.":"e ti invierò 2 idee di hook AI su misura prima di iniziare.","AI UGC video creator & retention editor helping e-commerce brands scale with high-converting 9:16 creatives — 450+ video ads delivered.":"AI UGC video creator e retention editor per brand e-commerce: creatività 9:16 ad alta conversione — 450+ video consegnati.","Navigation":"Navigazione","Founder Reviews":"Recensioni Clienti","Direct & Policies":"Contatti e Policy","Delivery Terms":"Termini di Consegna","Revision Policy":"Policy Revisioni","Commercial Usage Rights":"Diritti Commerciali","Confidentiality & NDA":"Riservatezza e NDA","Safayet Hossain. All rights reserved.":"Safayet Hossain. Tutti i diritti riservati.","Chat with me":"Scrivimi ora","PH::e.g. Lorenzo Conti":"es. Lorenzo Conti","PH::e.g. yourstore.com / Skincare Serum":"es. tuostore.it / Siero Viso","PH::Tell me which ad style you want (B-Roll, 3D Cartoon, Mascot, Expert, Drama, Podcast) and how many videos you need...":"Indica quale stile di video ad desideri (B-Roll, 3D Cartoon, Mascotte, Esperto, Drama, Podcast) e quanti video ti servono..."},"de":{"Skip to portfolio":"Zum Portfolio springen","Home":"Start","About":"Über mich","Portfolio":"Portfolio","Services":"Leistungen","Workflow":"Ablauf","Reviews":"Bewertungen","FAQ":"FAQ","Let’s Talk":"Anfragen","Contact":"Kontakt","Available · Reply in 1 hour":"Verfügbar · Antwort in 1 Std.","Hi, I’m Safayet Hossain — I turn your product photos and script into high-retention 9:16 video ads for Reels, TikTok and Shorts, with zero shoots or product shipping.":"Hi, ich bin Safayet Hossain — ich verwandle deine Produktfotos und dein Skript in verkaufsstarke 9:16 Video-Ads für Reels, TikTok und Shorts, ganz ohne Drehs oder Produktversand.","Watch AI Ads":"AI Ads ansehen","Work With Me":"Projekt starten","Rated 4.9/5 by founders · 450+ video ads delivered":"4.9/5 von Gründern bewertet · 450+ Video-Ads geliefert","Creative work trusted by fast-growing DTC brands":"Creatives, denen schnell wachsende DTC-Marken vertrauen","About Safayet":"Über Safayet","Helping e-commerce brands scale with":"Ich helfe E-Commerce-Marken zu skalieren mit","lifelike AI video":"realistischem AI-Video","and":"und","retention-first":"Retention-starkem","storytelling":"Storytelling","DTC brands collaborated with directly 1-on-1 across skincare, supplements, wellness & tech.":"Direkte 1:1-Zusammenarbeit mit DTC-Marken aus Skincare, Supplements, Wellness & Tech.","Global Client Footprint":"Weltweite Kunden","Brands served worldwide":"Betreute Marken weltweit","Drag · Pinch to zoom":"Ziehen · Pinch-Zoom","Video Ads Delivered":"Gelieferte Video-Ads","Crafted and edited over 1+ year for paid social feeds across Meta Reels, TikTok and YouTube Shorts.":"In über 1 Jahr produziert und geschnitten für Paid Social auf Meta Reels, TikTok und YouTube Shorts.","Single-Ad Turnaround":"Lieferzeit pro Einzel-Ad","From your product link and script to a ready-to-launch 9:16 vertical creative across 6+ ad styles.":"Vom Produktlink und Skript zum startklaren 9:16 Creative in über 6 Ad-Formaten.","Selected Portfolio":"Ausgewähltes Portfolio","Featured":"Ausgewählte","video work":"Video-Ads","built to convert":"für mehr Conversions","Hover or tap any 9:16 reel below to preview inline with full audio and clean visuals.":"Bewege die Maus über ein 9:16 Reel oder tippe darauf, um es direkt hier mit Ton abzuspielen.","Request Custom Ad":"Individuelle Ad anfragen","All Work (6)":"Alle (6)","Mascot":"Maskottchen","Expert Review":"Experten-Review","B-Roll AI UGC Ad":"B-Roll AI UGC Ad","Real-life product scenes cut tightly to a natural persuasive voiceover.":"Authentische Produktszenen, präzise geschnitten auf ein natürliches, überzeugendes Voiceover.","Play inline with audio ▶":"Direkt mit Ton abspielen ▶","Stop playback ■":"Wiedergabe stoppen ■","Resume inline ▶":"Weiter abspielen ▶","3D Animation":"3D-Animation","3D Cartoon AI Ad":"3D Cartoon AI Ad","A playful 3D character story that visualizes and explains the product.":"Eine lebendige 3D-Charakter-Story, die Produktvorteile anschaulich erklärt.","Mascot Explainer":"Maskottchen-Erklärvideo","Dr. Pickle Mascot Explainer Ad":"Dr. Pickle Maskottchen-Ad","A custom talking brand mascot that hooks viewers and educates fast.":"Ein sprechendes Marken-Maskottchen, das sofort Aufmerksamkeit fesselt.","Expert Review UGC":"Experten-Review UGC","Expert’s Review AI UGC Ad":"Experten-Review AI UGC Ad","An authoritative presenter on camera building instant buyer trust.":"Ein souveräner Presenter vor der Kamera, der sofortiges Kaufvertrauen aufbaut.","Mini Movie AI Drama Ad":"Mini-Film AI Drama Ad","A short cinematic story with a curiosity hook, twist and product payoff.":"Kurze filmische Story mit starkem Hook, Twist und klarer Produktlösung.","Podcast AI UGC Ads":"Podcast AI UGC Ads","A natural podcast conversation that unpacks product benefits organically.":"Ein natürliches Podcast-Gespräch, das Produktvorteile glaubwürdig vermittelt.","Services & Craft":"Leistungen & Formate","Every winning ad format,":"Jedes erfolgreiche Ad-Format,","crafted":"komplett","end to end":"aus einer Hand","From lifelike AI presenters and talking mascots to fast-paced retention edits — handled seamlessly from script to final 9:16 cut.":"Von lebensechten AI-Presentern und 3D-Maskottchen bis zum schnellen Retention-Edit — vom Skript bis zum finalen 9:16 Schnitt.","Discuss Your Product":"Produkt besprechen","Lifelike AI UGC":"Realistisches AI UGC","Authentic presenters and product stories crafted directly from your store photos and script.":"Authentische Presenter und Produkt-Stories direkt aus deinen Shop-Fotos und deinem Skript.","B-Roll Product UGC":"B-Roll Produkt-UGC","Expert & Doctor Reviews":"Experten- & Arzt-Reviews","Podcast & Mini-Drama":"Podcast & Mini-Drama","3D & Mascot Worlds":"3D- & Maskottchen-Welten","Thumb-stopping animated characters and brand mascots that explain complex benefits fast.":"Animierte 3D-Charaktere und Maskottchen, die komplexe Vorteile blitzschnell erklären.","3D Cartoon Brand Stories":"3D-Cartoon Marken-Stories","Talking Brand Mascots":"Sprechende Marken-Maskottchen","Custom Environments & Shots":"Individuelle Szenen & Shots","Retention Post-Production":"Retention Post-Produktion","Fast-paced direct-response editing engineered to hold attention from hook to CTA.":"Schneller Direct-Response-Schnitt für maximale Watchtime vom Hook bis zum CTA.","Natural Voiceover & Sound Design":"Natürliches Voiceover & Sounddesign","Kinetic Captions & Visual Hooks":"Dynamische Untertitel & Visual Hooks","Feed-Ready 9:16 Delivery":"Startklare 9:16 Lieferung","Core DTC Niches Served:":"Betreute DTC-Branchen:","Health & Supplements":"Gesundheit & Supplements","Beauty & Skincare":"Beauty & Skincare","Wellness & Fitness":"Wellness & Fitness","E-commerce & Gadgets":"E-Commerce & Gadgets","Apps & Digital Brands":"Apps & Digitale Marken","Creative Workflow":"Workflow","From product link to":"Vom Produktlink zur","ready-to-post":"startklaren","ad in 4 steps":"Ad in 4 Schritten","A fast, direct 1-on-1 workflow built for rapid creative testing — zero filming or product shipping.":"Ein schneller 1:1-Workflow für rasches Creative-Testing — ohne Drehs oder Produktversand.","STEP 01":"SCHRITT 01","Product & Script":"Produkt & Skript","Send your product link or photos and script — zero physical product shipping needed.":"Sende deinen Produktlink oder Fotos samt Skript — kein physischer Versand nötig.","STEP 02":"SCHRITT 02","Characters & Scenes":"Charaktere & Szenen","I craft the AI presenter, 3D mascot, custom locations and clean product shots.":"Ich erstelle AI-Presenter, 3D-Maskottchen, passende Locations und saubere Produkt-Shots.","STEP 03":"SCHRITT 03","Retention Edit":"Retention-Schnitt","Rhythmic cuts layered with lifelike voiceover, kinetic captions, music and SFX.":"Rhythmische Schnitte mit natürlichem Voiceover, dynamischen Captions, Musik und SFX.","STEP 04":"SCHRITT 04","9:16 Delivery":"9:16 Lieferung","Ready-to-post vertical creatives formatted for Meta Reels, TikTok and Shorts.":"Fertige 9:16 Video-Creatives für Meta Reels, TikTok und YouTube Shorts.","Why AI video ads":"Warum AI Video-Ads","Traditional Shoots":"Klassische Drehs","Setup & Logistics":"Setup & Logistik","No shoots, no creators, no product shipping":"Keine Drehs, keine Creator-Suche, kein Produktversand","Shipping products & chasing creators":"Produkte versenden & Creatorn hinterherlaufen","Turnaround Speed":"Liefergeschwindigkeit","24h per single video · Steady weekly batches":"24h pro Einzelvideo · Feste wöchentliche Batches","2 to 4 weeks per round":"2 bis 4 Wochen pro Runde","Production Overhead":"Produktionsaufwand","Zero creator buyouts, reshoots or studio fees":"Keine Buyouts, Nachdrehs oder Studiokosten","High creator fees, reshoots & retainers":"Hohe Creator-Gagen, Nachdrehs & Retainer","Creative Variety":"Kreative Vielfalt","6+ distinct ad styles from one specialist":"6+ verschiedene Ad-Stile von einem Spezialisten","One creator, one camera angle":"Ein Creator, nur eine Perspektive","Testimonials":"Kundenstimmen","What founders say":"Was Gründer über die","about":"direkte","working together":"Zusammenarbeit sagen","Direct feedback from e-commerce brand owners running my 9:16 creatives across Meta, TikTok and Shorts.":"Direktes Feedback von E-Commerce-Gründern, die meine 9:16 Ads auf Meta, TikTok und Shorts schalten.","Show more testimonials":"Mehr Bewertungen anzeigen","Show fewer testimonials":"Weniger Bewertungen anzeigen","Quick answers before":"Kurze Antworten vor","we kick off":"dem Start","Have a specific product or creative angle in mind? Message me directly on WhatsApp for a fast reply.":"Du hast ein Produkt oder eine Ad-Idee im Kopf? Schreib mir direkt auf WhatsApp für eine schnelle Antwort.","Ask on WhatsApp":"Auf WhatsApp fragen","What do I need to send you to get started?":"Was muss ich dir zum Starten schicken?","Just your product link or clear product photos along with your script or key talking points. No physical product shipping is ever required.":"Nur deinen Produktlink oder klare Produktfotos sowie dein Skript oder Stichpunkte. Ein physischer Versand ist nie nötig.","Which video ad styles can I request?":"Welche Video-Ad-Stile kann ich anfragen?","Any format in my portfolio — B-roll UGC, 3D cartoon animation, talking mascot explainer, expert review, mini-movie AI drama or podcast UGC. You can mix styles freely across batches.":"Jedes Format aus meinem Portfolio — B-Roll UGC, 3D-Cartoon, sprechendes Maskottchen, Experten-Review, AI-Mini-Drama oder Podcast-UGC.","How fast is delivery?":"Wie schnell erfolgt die Lieferung?","Single video orders take roughly 1 day per video, while multi-video batches deliver on a steady weekly schedule agreed upfront.":"Einzelvideos dauern ca. 1 Tag pro Video; größere Pakete werden im festen Wochenrhythmus geliefert.","Are revisions and commercial ad rights included?":"Sind Korrekturen und Nutzungsrechte enthalten?","Yes — full commercial ad rights for Meta Reels, TikTok and YouTube Shorts are included, along with fast in-scope revisions to fine-tune hooks, captions and pacing.":"Ja — 100 % kommerzielle Werberechte für Meta, TikTok und Shorts sowie schnelle Anpassungen an Hooks, Captions und Tempo sind inklusive.","450+ ads crafted for 30+ brands":"450+ Ads für 30+ Marken produziert","Turn your product into":"Verwandle dein Produkt in","9:16 video ads":"9:16 Video-Ads","Share your product link and script — I’ll craft the AI presenters, 3D scenes, natural voiceover and retention edit, ready to launch on paid social.":"Teile deinen Produktlink und dein Skript — ich erstelle AI-Presenter, 3D-Szenen, natürliches Voiceover und den fertigen Retention-Schnitt.","Chat on WhatsApp":"Auf WhatsApp chatten","Available for new projects · Reply in 1 hour":"Verfügbar für neue Projekte · Antwort in 1 Stunde","Get In Touch":"Kontakt aufnehmen","Let’s build your next":"Lass uns deine nächste","winning ad":"Winning Ad bauen","Work directly 1-on-1 with Safayet Hossain — reach out anytime via WhatsApp, Email or LinkedIn.":"Arbeite direkt 1:1 mit Safayet Hossain — jederzeit erreichbar per WhatsApp, E-Mail oder LinkedIn.","Email Address":"E-Mail-Adresse","WhatsApp Direct":"WhatsApp Direkt","LinkedIn Profile":"LinkedIn-Profil","Connect on Social:":"Social Links:","Send a quick project brief":"Kurzes Projekt-Briefing senden","Fill out your product details below to message Safayet directly on WhatsApp or Email.":"Trage deine Produktdaten ein, um Safayet direkt per WhatsApp oder E-Mail zu schreiben.","Full Name":"Vollständiger Name","Brand or Product Link":"Marke oder Produktlink","Ad Format & Project Details":"Ad-Format & Projektdetails","Send Brief":"Briefing senden","Send via Email":"Per E-Mail senden","Copy Email":"E-Mail kopieren","Not sure which AI ad style fits your product best?":"Unsicher, welcher AI-Ad-Stil am besten zu deinem Produkt passt?","Drop your product link on":"Schick mir deinen Shop-Link auf","and I’ll share 2 custom AI ad hook ideas before we start.":"und ich sende dir vorab 2 passende AI-Hook-Ideen.","AI UGC video creator & retention editor helping e-commerce brands scale with high-converting 9:16 creatives — 450+ video ads delivered.":"AI UGC Video Creator & Retention Editor für E-Commerce-Marken — über 450 konvertierende 9:16 Video-Ads geliefert.","Navigation":"Navigation","Founder Reviews":"Kundenbewertungen","Direct & Policies":"Direktkontakt & Infos","Delivery Terms":"Lieferbedingungen","Revision Policy":"Korrekturrichtlinie","Commercial Usage Rights":"Kommerzielle Nutzungsrechte","Confidentiality & NDA":"Vertraulichkeit & NDA","Safayet Hossain. All rights reserved.":"Safayet Hossain. Alle Rechte vorbehalten.","Chat with me":"Schreib mir","PH::e.g. Lorenzo Conti":"z. B. Lukas Weber","PH::e.g. yourstore.com / Skincare Serum":"z. B. deinshop.de / Skincare-Serum","PH::Tell me which ad style you want (B-Roll, 3D Cartoon, Mascot, Expert, Drama, Podcast) and how many videos you need...":"Welchen Ad-Stil wünschst du dir (B-Roll, 3D Cartoon, Maskottchen, Experte, Drama, Podcast) und wie viele Videos brauchst du?"},"fr":{"Home":"Accueil","About":"À propos","Portfolio":"Portfolio","Services":"Services","Workflow":"Processus","Reviews":"Avis","Let’s Talk":"Discutons","Contact":"Contact","Available · Reply in 1 hour":"Disponible · Réponse en 1 h","Hi, I’m Safayet Hossain — I turn your product photos and script into high-retention 9:16 video ads for Reels, TikTok and Shorts, with zero shoots or product shipping.":"Bonjour, je suis Safayet Hossain — je transforme vos photos produit et votre script en publicités vidéo 9:16 à forte rétention pour Reels, TikTok et Shorts, sans tournage ni envoi de produit.","Watch AI Ads":"Voir les pubs IA","Work With Me":"Travailler avec moi","Rated 4.9/5 by founders · 450+ video ads delivered":"Noté 4.9/5 par les fondateurs · +450 pubs vidéo livrées","Creative work trusted by fast-growing DTC brands":"Créations adoptées par des marques DTC en pleine croissance","About Safayet":"À propos de Safayet","Helping e-commerce brands scale with":"J’aide les marques e-commerce à scaler grâce à la","lifelike AI video":"vidéo IA réaliste","and":"et un","retention-first":"storytelling","storytelling":"orienté rétention","Global Client Footprint":"Clients dans le Monde","Brands served worldwide":"Marques accompagnées dans le monde","Drag · Pinch to zoom":"Glisser · Pincer pour zoomer","Video Ads Delivered":"Publicités Vidéo Livrées","Single-Ad Turnaround":"Délai par Vidéo","Selected Portfolio":"Portfolio Sélectionné","Featured":"Créations","video work":"vidéo 9:16","built to convert":"conçues pour convertir","Hover or tap any 9:16 reel below to preview inline with full audio and clean visuals.":"Survolez ou touchez un reel 9:16 ci-dessous pour le lire directement avec le son.","Request Custom Ad":"Commander une pub","All Work (6)":"Tout (6)","Play inline with audio ▶":"Lire ici avec le son ▶","Stop playback ■":"Arrêter la vidéo ■","Services & Craft":"Services & Formats","Every winning ad format,":"Chaque format gagnant,","crafted":"conçu","end to end":"de A à Z","Discuss Your Product":"Parler de votre produit","Creative Workflow":"Processus Créatif","From product link to":"Du lien produit à la","ready-to-post":"pub prête","ad in 4 steps":"en 4 étapes","Why AI video ads":"Pourquoi les pubs vidéo IA","Traditional Shoots":"Tournages Classiques","Testimonials":"Témoignages","What founders say":"Ce que disent les fondateurs","about":"de notre","working together":"collaboration","Show more testimonials":"Voir plus d’avis","Show fewer testimonials":"Voir moins d’avis","Quick answers before":"Réponses rapides avant","we kick off":"de lancer","Ask on WhatsApp":"Demander sur WhatsApp","Turn your product into":"Transformez votre produit en","9:16 video ads":"pubs vidéo 9:16","Chat on WhatsApp":"Discuter sur WhatsApp","Available for new projects · Reply in 1 hour":"Disponible pour nouveaux projets · Réponse en 1 heure","Get In Touch":"Me Contacter","Let’s build your next":"Créons votre prochaine","winning ad":"pub gagnante","Send a quick project brief":"Envoyer un brief rapide","Full Name":"Nom complet","Brand or Product Link":"Marque ou lien produit","Ad Format & Project Details":"Format & détails du projet","Send Brief":"Envoyer le brief","Send via Email":"Envoyer par Email","Copy Email":"Copier l’Email","Not sure which AI ad style fits your product best?":"Vous hésitez sur le format vidéo IA idéal pour votre produit ?","Drop your product link on":"Envoyez le lien de votre boutique sur","and I’ll share 2 custom AI ad hook ideas before we start.":"et je vous partagerai 2 idées de hooks IA sur mesure avant de démarrer.","Chat with me":"Discuter avec moi"},"nl":{"Home":"Home","About":"Over mij","Portfolio":"Portfolio","Services":"Diensten","Workflow":"Werkwijze","Reviews":"Reviews","Let’s Talk":"Contact","Contact":"Contact","Available · Reply in 1 hour":"Beschikbaar · Antwoord binnen 1 uur","Hi, I’m Safayet Hossain — I turn your product photos and script into high-retention 9:16 video ads for Reels, TikTok and Shorts, with zero shoots or product shipping.":"Hoi, ik ben Safayet Hossain — ik verander jouw productfoto’s en script in converterende 9:16 video-ads voor Reels, TikTok en Shorts, zonder shoots of productverzending.","Watch AI Ads":"Bekijk AI Ads","Work With Me":"Samenwerken","Rated 4.9/5 by founders · 450+ video ads delivered":"4.9/5 beoordeeld door founders · 450+ video-ads geleverd","About Safayet":"Over Safayet","Global Client Footprint":"Wereldwijde Klanten","Brands served worldwide":"Merken wereldwijd geholpen","Drag · Pinch to zoom":"Sleep · Knijp om te zoomen","Video Ads Delivered":"Geleverde Video-Ads","Single-Ad Turnaround":"Levertijd per Video","Selected Portfolio":"Geselecteerd Portfolio","Request Custom Ad":"Video-ad aanvragen","All Work (6)":"Alles (6)","Play inline with audio ▶":"Direct afspelen met geluid ▶","Stop playback ■":"Stop video ■","Services & Craft":"Diensten & Formats","Discuss Your Product":"Bespreek je product","Creative Workflow":"Werkwijze","Why AI video ads":"Waarom AI video-ads","Traditional Shoots":"Traditionele Shoots","Testimonials":"Reviews","Ask on WhatsApp":"Vraag op WhatsApp","Chat on WhatsApp":"Chat op WhatsApp","Available for new projects · Reply in 1 hour":"Beschikbaar voor nieuwe projecten · Antwoord binnen 1 uur","Get In Touch":"Neem Contact Op","Send a quick project brief":"Stuur een korte projectbrief","Full Name":"Volledige naam","Brand or Product Link":"Merk of productlink","Ad Format & Project Details":"Ad-stijl & projectdetails","Send Brief":"Brief versturen","Send via Email":"Stuur via e-mail","Copy Email":"Kopieer e-mail","Chat with me":"Chat met mij"},"pt":{"Home":"Início","About":"Sobre","Portfolio":"Portfólio","Services":"Serviços","Workflow":"Processo","Reviews":"Avaliações","Let’s Talk":"Vamos conversar","Contact":"Contato","Available · Reply in 1 hour":"Disponível · Resposta em 1 hora","Hi, I’m Safayet Hossain — I turn your product photos and script into high-retention 9:16 video ads for Reels, TikTok and Shorts, with zero shoots or product shipping.":"Olá, sou Safayet Hossain — transformo as fotos do seu produto e roteiro em anúncios em vídeo 9:16 de alta retenção para Reels, TikTok e Shorts, sem gravações nem envio de produtos.","Watch AI Ads":"Ver anúncios IA","Work With Me":"Trabalhe comigo","Rated 4.9/5 by founders · 450+ video ads delivered":"Avaliado 4.9/5 por fundadores · +450 anúncios entregues","About Safayet":"Sobre Safayet","Global Client Footprint":"Clientes pelo Mundo","Brands served worldwide":"Marcas atendidas no mundo","Drag · Pinch to zoom":"Arraste · Pinça para zoom","Video Ads Delivered":"Anúncios Entregues","Single-Ad Turnaround":"Entrega por Vídeo","Selected Portfolio":"Portfólio em Destaque","Request Custom Ad":"Pedir anúncio personalizado","All Work (6)":"Todos (6)","Play inline with audio ▶":"Reproduzir aqui com áudio ▶","Stop playback ■":"Parar vídeo ■","Services & Craft":"Serviços e Formatos","Discuss Your Product":"Falar sobre seu produto","Creative Workflow":"Fluxo Criativo","Why AI video ads":"Por que anúncios em vídeo IA","Traditional Shoots":"Gravações Tradicionais","Testimonials":"Depoimentos","Ask on WhatsApp":"Perguntar no WhatsApp","Chat on WhatsApp":"Conversar no WhatsApp","Available for new projects · Reply in 1 hour":"Disponível para novos projetos · Resposta em 1 hora","Get In Touch":"Entre em Contato","Send a quick project brief":"Envie um briefing rápido","Full Name":"Nome completo","Brand or Product Link":"Marca ou link do produto","Ad Format & Project Details":"Formato e detalhes do projeto","Send Brief":"Enviar Briefing","Send via Email":"Enviar por Email","Copy Email":"Copiar Email","Chat with me":"Fale comigo"},"sv":{"Home":"Hem","About":"Om mig","Portfolio":"Portfolio","Services":"Tjänster","Workflow":"Process","Reviews":"Omdömen","Let’s Talk":"Kontakta mig","Contact":"Kontakt","Available · Reply in 1 hour":"Tillgänglig · Svar inom 1 timme","Hi, I’m Safayet Hossain — I turn your product photos and script into high-retention 9:16 video ads for Reels, TikTok and Shorts, with zero shoots or product shipping.":"Hej, jag är Safayet Hossain — jag förvandlar dina produktbilder och manus till högkonverterande 9:16 videoannonser för Reels, TikTok och Shorts, helt utan inspelningar eller produktfrakt.","Watch AI Ads":"Se AI-annonser","Work With Me":"Jobba med mig","Rated 4.9/5 by founders · 450+ video ads delivered":"Betyg 4.9/5 av grundare · 450+ videoannonser levererade","About Safayet":"Om Safayet","Global Client Footprint":"Globala Kunder","Brands served worldwide":"Varumärken världen över","Drag · Pinch to zoom":"Dra · Nyp för att zooma","Video Ads Delivered":"Levererade Videoannonser","Single-Ad Turnaround":"Leveranstid per Annons","Selected Portfolio":"Utvald Portfolio","Request Custom Ad":"Beställ videoannons","All Work (6)":"Alla (6)","Play inline with audio ▶":"Spela här med ljud ▶","Stop playback ■":"Stoppa video ■","Services & Craft":"Tjänster & Format","Discuss Your Product":"Diskutera din produkt","Creative Workflow":"Arbetsflöde","Why AI video ads":"Varför AI-videoannonser","Traditional Shoots":"Traditionell Inspelning","Testimonials":"Kundomdömen","Ask on WhatsApp":"Fråga på WhatsApp","Chat on WhatsApp":"Chatta på WhatsApp","Available for new projects · Reply in 1 hour":"Tillgänglig för nya projekt · Svar inom 1 timme","Get In Touch":"Kontakta Mig","Send a quick project brief":"Skicka en kort projektbrief","Full Name":"Fullständigt namn","Brand or Product Link":"Varumärke eller produktlänk","Ad Format & Project Details":"Annonsformat & projektdetaljer","Send Brief":"Skicka Brief","Send via Email":"Skicka via e-post","Copy Email":"Kopiera e-post","Chat with me":"Chatta med mig"}}};
+  var toast = document.getElementById('trToast');
+  var flagEl = document.getElementById('trFlag');
+  var txtEl = document.getElementById('trTxt');
+  var btnEl = document.getElementById('trBtn');
+  var closeEl = document.getElementById('trClose');
+  var heroH1 = document.querySelector('.section_hero h1');
+  if(!toast || !heroH1) return;
+
+  var origHeroH1 = heroH1.innerHTML;
+  var origLangAttr = document.documentElement.lang || 'en';
+  var textNodes = null;
+  var phNodes = null;
+  var curLang = 'en';
+  var pendingLang = null;
+
+  var FLAGS = {
+    ES: '<svg viewBox="0 0 24 24"><rect width="24" height="24" fill="#AA151B"/><rect y="6" width="24" height="12" fill="#F1BF00"/></svg>',
+    IT: '<svg viewBox="0 0 24 24"><rect width="8" height="24" fill="#009246"/><rect x="8" width="8" height="24" fill="#ffffff"/><rect x="16" width="8" height="24" fill="#CE2B37"/></svg>',
+    DE: '<svg viewBox="0 0 24 24"><rect width="24" height="8" fill="#111111"/><rect y="8" width="24" height="8" fill="#DD0000"/><rect y="16" width="24" height="8" fill="#FFCE00"/></svg>',
+    FR: '<svg viewBox="0 0 24 24"><rect width="8" height="24" fill="#002395"/><rect x="8" width="8" height="24" fill="#ffffff"/><rect x="16" width="8" height="24" fill="#ED2939"/></svg>',
+    NL: '<svg viewBox="0 0 24 24"><rect width="24" height="8" fill="#AE1C28"/><rect y="8" width="24" height="8" fill="#ffffff"/><rect y="16" width="24" height="8" fill="#21468B"/></svg>',
+    PT: '<svg viewBox="0 0 24 24"><rect width="10" height="24" fill="#006600"/><rect x="10" width="14" height="24" fill="#FF0000"/><circle cx="10" cy="12" r="4" fill="#FFCC00"/></svg>',
+    SE: '<svg viewBox="0 0 24 24"><rect width="24" height="24" fill="#006AA7"/><rect x="7" width="3.6" height="24" fill="#FECC02"/><rect y="10.2" width="24" height="3.6" fill="#FECC02"/></svg>',
+    GL: '<svg viewBox="0 0 24 24" fill="none" stroke="#D6FD70" stroke-width="2"><circle cx="12" cy="12" r="10" fill="#1b222c"/><path d="M2 12h20M12 2a15 15 0 0 1 4 10 15 15 0 0 1-4 10 15 15 0 0 1-4-10 15 15 0 0 1 4-10z"/></svg>'
+  };
+
+  var EXTRA_META = {
+    pl: { name:"Polski",    prompt:"Zobacz stronę po polsku?",     btn:"Tłumacz",   done:"Przetłumaczono na Polski", orig:"English", flag:"GL" },
+    da: { name:"Dansk",     prompt:"Se siden på Dansk?",           btn:"Oversæt",   done:"Oversat til Dansk",        orig:"English", flag:"GL" },
+    no: { name:"Norsk",     prompt:"Se siden på Norsk?",           btn:"Oversett",  done:"Oversatt til Norsk",       orig:"English", flag:"GL" },
+    fi: { name:"Suomi",     prompt:"Näytä sivu suomeksi?",         btn:"Käännä",    done:"Käännetty suomeksi",       orig:"English", flag:"GL" },
+    tr: { name:"Türkçe",    prompt:"Siteyi Türkçe görüntüle?",     btn:"Çevir",     done:"Türkçeye çevrildi",        orig:"English", flag:"GL" },
+    ar: { name:"العربية",   prompt:"عرض الموقع باللغة العربية؟",   btn:"ترجمة",     done:"تمت الترجمة للعربية",      orig:"English", flag:"GL" },
+    ja: { name:"日本語",    prompt:"日本語でこのサイトを表示しますか？", btn:"翻訳する", done:"日本語に翻訳されました",    orig:"English", flag:"GL" }
+  };
+
+  var CC_TO_LANG = {
+    ES:"es", MX:"es", AR:"es", CO:"es", CL:"es", PE:"es", UY:"es", EC:"es", CR:"es", PA:"es", DO:"es", GT:"es", BO:"es", PY:"es", VE:"es",
+    IT:"it", SM:"it", VA:"it",
+    DE:"de", AT:"de", CH:"de", LI:"de",
+    FR:"fr", MC:"fr", BE:"fr", LU:"fr",
+    NL:"nl",
+    PT:"pt", BR:"pt",
+    SE:"sv",
+    PL:"pl", DK:"da", NO:"no", FI:"fi", TR:"tr", AE:"ar", SA:"ar", QA:"ar", KW:"ar", JP:"ja"
+  };
+
+  var TZ_TO_CC = {
+    "Europe/Madrid":"ES", "Atlantic/Canary":"ES",
+    "Europe/Rome":"IT",
+    "Europe/Berlin":"DE", "Europe/Vienna":"AT", "Europe/Zurich":"CH",
+    "Europe/Paris":"FR", "Europe/Brussels":"BE",
+    "Europe/Amsterdam":"NL",
+    "Europe/Lisbon":"PT", "America/Sao_Paulo":"BR",
+    "Europe/Stockholm":"SE",
+    "America/Mexico_City":"MX", "America/Argentina/Buenos_Aires":"AR", "America/Bogota":"CO", "America/Santiago":"CL",
+    "Europe/Warsaw":"PL", "Europe/Copenhagen":"DK", "Europe/Oslo":"NO", "Europe/Helsinki":"FI", "Europe/Istanbul":"TR"
+  };
+
+  function getMeta(lang){
+    return (I18N.meta && I18N.meta[lang]) || EXTRA_META[lang] || null;
+  }
+
+  function snapshotDom(){
+    if(textNodes) return;
+    textNodes = [];
+    var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+      acceptNode: function(n){
+        var p = n.parentElement;
+        if(!p) return NodeFilter.FILTER_REJECT;
+        var tg = p.tagName;
+        if(tg === 'SCRIPT' || tg === 'STYLE' || tg === 'NOSCRIPT') return NodeFilter.FILTER_REJECT;
+        if(p.closest('#trToast,.foot-langs,#heroWheelRing,#brandTrack,#globePins,.section_hero h1,[lang="it"]')) return NodeFilter.FILTER_REJECT;
+        var norm = n.nodeValue.replace(/\s+/g, ' ').trim();
+        if(norm.length < 2) return NodeFilter.FILTER_REJECT;
+        return NodeFilter.FILTER_ACCEPT;
+      }
+    });
+    var node;
+    while((node = walker.nextNode())){
+      var raw = node.nodeValue;
+      var norm = raw.replace(/\s+/g, ' ').trim();
+      var lead = /^\s+/.test(raw) ? ' ' : '';
+      var trail = /\s+$/.test(raw) ? ' ' : '';
+      textNodes.push({ n:node, raw:raw, key:norm, lead:lead, trail:trail });
+    }
+    phNodes = [];
+    document.querySelectorAll('input[placeholder],textarea[placeholder]').forEach(function(inp){
+      phNodes.push({ el:inp, orig:inp.getAttribute('placeholder') });
+    });
+  }
+
+  function updateFootPills(lang){
+    document.querySelectorAll('[data-set-lang]').forEach(function(b){
+      b.classList.toggle('on', b.getAttribute('data-set-lang') === lang);
+    });
+  }
+
+  function triggerGoogleFallback(lang){
+    document.cookie = 'googtrans=/en/' + lang + ';path=/';
+    if(!window._gtScriptLoaded){
+      window._gtScriptLoaded = true;
+      window.googleTranslateElementInit = function(){
+        if(window.google && window.google.translate){
+          new window.google.translate.TranslateElement({ pageLanguage:'en', autoDisplay:false }, 'gtHiddenMount');
+        }
+      };
+      var s = document.createElement('script');
+      s.src = 'https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';
+      document.head.appendChild(s);
+    } else {
+      var combo = document.querySelector('.goog-te-combo');
+      if(combo){ combo.value = lang; combo.dispatchEvent(new Event('change')); }
+    }
+  }
+
+  function applyLanguage(lang){
+    snapshotDom();
+    if(lang === 'en'){
+      heroH1.innerHTML = origHeroH1;
+      for(var i=0; i<textNodes.length; i++) textNodes[i].n.nodeValue = textNodes[i].raw;
+      for(var j=0; j<phNodes.length; j++) phNodes[j].el.setAttribute('placeholder', phNodes[j].orig);
+      document.documentElement.lang = origLangAttr;
+      curLang = 'en';
+      updateFootPills('en');
+      if(window._gtScriptLoaded){
+        var combo = document.querySelector('.goog-te-combo');
+        if(combo){ combo.value = 'en'; combo.dispatchEvent(new Event('change')); }
+      }
+      return;
+    }
+
+    var dict = I18N.dict && I18N.dict[lang];
+    if(dict){
+      if(I18N.heroH1 && I18N.heroH1[lang]) heroH1.innerHTML = I18N.heroH1[lang];
+      for(var k=0; k<textNodes.length; k++){
+        var item = textNodes[k];
+        var tr = dict[item.key];
+        item.n.nodeValue = tr ? (item.lead + tr + item.trail) : item.raw;
+      }
+      for(var m=0; m<phNodes.length; m++){
+        var ph = phNodes[m];
+        var phTr = dict['PH::' + ph.orig];
+        ph.el.setAttribute('placeholder', phTr || ph.orig);
+      }
+      document.documentElement.lang = lang;
+      curLang = lang;
+      updateFootPills(lang);
+    } else {
+      curLang = lang;
+      updateFootPills(lang);
+      triggerGoogleFallback(lang);
+    }
+  }
+
+  function showPromptFor(lang, ccOverride){
+    var meta = getMeta(lang);
+    if(!meta) return;
+    pendingLang = lang;
+    var flagKey = (ccOverride && FLAGS[ccOverride]) ? ccOverride : (FLAGS[meta.flag] ? meta.flag : 'GL');
+    flagEl.innerHTML = FLAGS[flagKey];
+    toast.classList.remove('is-done');
+    txtEl.textContent = meta.prompt;
+    btnEl.textContent = meta.btn;
+    toast.classList.add('show');
+  }
+
+  function showDoneFor(lang, ccOverride){
+    var meta = getMeta(lang);
+    if(!meta) return;
+    pendingLang = lang;
+    var flagKey = (ccOverride && FLAGS[ccOverride]) ? ccOverride : (FLAGS[meta.flag] ? meta.flag : 'GL');
+    flagEl.innerHTML = FLAGS[flagKey];
+    toast.classList.add('is-done');
+    txtEl.textContent = meta.done;
+    btnEl.textContent = meta.orig;
+    toast.classList.add('show');
+  }
+
+  btnEl.addEventListener('click', function(){
+    if(!pendingLang) return;
+    if(curLang === pendingLang){
+      applyLanguage('en');
+      showPromptFor(pendingLang);
+    } else {
+      applyLanguage(pendingLang);
+      showDoneFor(pendingLang);
+    }
+  });
+
+  closeEl.addEventListener('click', function(){
+    toast.classList.remove('show');
+    try{ sessionStorage.setItem('sh_tr_dismiss', '1'); }catch(_){}
+  });
+
+  document.querySelectorAll('[data-set-lang]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var lg = b.getAttribute('data-set-lang');
+      if(lg === 'en'){
+        applyLanguage('en');
+        toast.classList.remove('show');
+      } else {
+        applyLanguage(lg);
+        showDoneFor(lg);
+      }
+    });
+  });
+
+  // Detection Flow: 1) ?country= / ?lang= query -> 2) Geo-IP (api.country.is / ipapi.co) -> 3) Timezone & Browser Language
+  var params = new URLSearchParams(window.location.search);
+  var qCountry = (params.get('country') || '').toUpperCase();
+  var qLang = (params.get('lang') || '').toLowerCase();
+
+  if(qCountry && CC_TO_LANG[qCountry]){
+    setTimeout(function(){ showPromptFor(CC_TO_LANG[qCountry], qCountry); }, 420);
+    return;
+  }
+  if(qLang && getMeta(qLang)){
+    setTimeout(function(){ showPromptFor(qLang); }, 420);
+    return;
+  }
+
+  try{ if(sessionStorage.getItem('sh_tr_dismiss') === '1') return; }catch(_){}
+
+  function detectLocalFallback(){
+    var tz = '';
+    try{ tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; }catch(_){}
+    if(tz && TZ_TO_CC[tz]){
+      var cc = TZ_TO_CC[tz];
+      if(CC_TO_LANG[cc]) return { lang:CC_TO_LANG[cc], cc:cc };
+    }
+    var navLangs = navigator.languages || [navigator.language || ''];
+    for(var i=0; i<navLangs.length; i++){
+      var code = String(navLangs[i] || '').slice(0, 2).toLowerCase();
+      if(code === 'en' || code === 'bn') return null; // keep clean English for primary EN / Safayet's local BD browser
+      if(getMeta(code)) return { lang:code, cc:null };
+    }
+    return null;
+  }
+
+  function handleDetectedCountry(cc){
+    if(!cc) return false;
+    cc = String(cc).toUpperCase().trim();
+    try{ sessionStorage.setItem('sh_geo_cc', cc); }catch(_){}
+    if(CC_TO_LANG[cc]){
+      setTimeout(function(){ showPromptFor(CC_TO_LANG[cc], cc); }, 480);
+      return true;
+    }
+    return false;
+  }
+
+  var cachedCc = '';
+  try{ cachedCc = sessionStorage.getItem('sh_geo_cc') || ''; }catch(_){}
+  if(cachedCc){
+    if(!handleDetectedCountry(cachedCc)){
+      var lf0 = detectLocalFallback();
+      if(lf0) setTimeout(function(){ showPromptFor(lf0.lang, lf0.cc); }, 480);
+    }
+    return;
+  }
+
+  var settled = false;
+  var tm = setTimeout(function(){
+    if(settled) return;
+    settled = true;
+    var lf = detectLocalFallback();
+    if(lf) showPromptFor(lf.lang, lf.cc);
+  }, 2200);
+
+  fetch('https://api.country.is/', { cache:'force-cache' })
+    .then(function(r){ return r.ok ? r.json() : Promise.reject(); })
+    .then(function(d){
+      if(settled) return;
+      settled = true; clearTimeout(tm);
+      if(!d || !handleDetectedCountry(d.country)){
+        var lf = detectLocalFallback();
+        if(lf) showPromptFor(lf.lang, lf.cc);
+      }
+    })
+    .catch(function(){
+      fetch('https://ipapi.co/country/', { cache:'force-cache' })
+        .then(function(r){ return r.ok ? r.text() : Promise.reject(); })
+        .then(function(cc){
+          if(settled) return;
+          settled = true; clearTimeout(tm);
+          if(!handleDetectedCountry(cc)){
+            var lf = detectLocalFallback();
+            if(lf) showPromptFor(lf.lang, lf.cc);
+          }
+        })
+        .catch(function(){
+          if(settled) return;
+          settled = true; clearTimeout(tm);
+          var lf = detectLocalFallback();
+          if(lf) showPromptFor(lf.lang, lf.cc);
+        });
+    });
 })();
 </script>
 </body></html>
